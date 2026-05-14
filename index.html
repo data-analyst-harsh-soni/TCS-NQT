@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCS NQT 2027 — Complete AI-Powered Prep Suite</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- AUTH OVERLAY -->
+<div id="auth-overlay" class="auth-overlay" style="display:none">
+  <div class="auth-card">
+    <h2>TCS NQT Prep</h2>
+    <p class="auth-sub">Login karke apna progress save karein</p>
+
+    <button id="auth-google" class="auth-btn google">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2c-.4.4 6.6-4.8 6.6-14.8 0-1.3-.1-2.4-.4-3.5z"/></svg>
+      Continue with Google
+    </button>
+
+    <div class="auth-divider">or with email</div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-mode="signin">Login</button>
+      <button class="auth-tab" data-mode="signup">Sign up</button>
+    </div>
+
+    <input id="auth-email" class="auth-input" type="email" placeholder="Email address" autocomplete="email">
+    <input id="auth-password" class="auth-input" type="password" placeholder="Password (min 6 chars)" autocomplete="current-password">
+    <button id="auth-submit" class="auth-btn">Login</button>
+    <div id="auth-msg" class="auth-msg"></div>
+  </div>
+</div>
+
+<div id="cloud-indicator" class="cloud-indicator">☁ Synced</div>
+
+
+<!-- ══ SIDEBAR ══ -->
+<div class="sidebar" id="sidebar">
+  <div class="logo"><h1>TCS NQT 2027</h1><span>Complete Prep Suite</span></div>
+  <div class="stats-row">
+    <div class="stat-box"><div class="sn" id="s-total">0</div><div class="sl">Done</div></div>
+    <div class="stat-box"><div class="sn" id="s-correct" style="color:var(--correct)">0</div><div class="sl">Correct</div></div>
+    <div class="stat-box"><div class="sn" id="s-pct" style="color:var(--gold)">0%</div><div class="sl">Accuracy</div></div>
+  </div>
+  <div class="nav-label">Navigation</div>
+  <div class="nav-item active" onclick="showHome()"><span class="ni">🏠</span> Dashboard</div>
+  <div class="nav-label">Numerical Ability</div>
+  <div class="nav-item" onclick="startTopic('number_system')"><span class="ni">🔢</span> Number System <span class="nb">50</span></div>
+  <div class="nav-item" onclick="startTopic('arithmetic')"><span class="ni">💹</span> Arithmetic <span class="nb">50</span></div>
+  <div class="nav-item" onclick="startTopic('time_work')"><span class="ni">⏱</span> Time &amp; Work <span class="nb">50</span></div>
+  <div class="nav-item" onclick="startTopic('speed_distance')"><span class="ni">🚀</span> Speed &amp; Distance <span class="nb">50</span></div>
+  <div class="nav-item" onclick="startTopic('modern_math')"><span class="ni">🎲</span> Modern Math <span class="nb">50</span></div>
+  <div class="nav-item" onclick="startTopic('geometry')"><span class="ni">📐</span> Geometry <span class="nb">50</span></div>
+  <div class="nav-item" onclick="startTopic('data_interp')"><span class="ni">📊</span> Data Interpretation <span class="nb">50</span></div>
+  <div class="nav-item" onclick="startTopic('statistics')"><span class="ni">📈</span> Statistics <span class="nb">50</span></div>
+  <div class="nav-label">Verbal Ability</div>
+  <div class="nav-item" onclick="startTopic('grammar')"><span class="ni">📝</span> Grammar <span class="nb">50</span></div>
+  <div class="nav-item" onclick="startTopic('vocabulary')"><span class="ni">📚</span> Vocabulary <span class="nb">50</span></div>
+  <div class="nav-item" onclick="startTopic('sentence')"><span class="ni">✏️</span> Sentence Structure <span class="nb">50</span></div>
+  <div class="nav-item" onclick="startTopic('comprehension')"><span class="ni">📖</span> Comprehension <span class="nb">50</span></div>
+  <div class="nav-label">Reasoning Ability</div>
+  <div class="nav-item" onclick="startTopic('logical')"><span class="ni">🧠</span> Logical Reasoning <span class="nb">50</span></div>
+  <div class="nav-item" onclick="startTopic('coding')"><span class="ni">🔐</span> Coding-Decoding <span class="nb">50</span></div>
+  <div class="nav-item" onclick="startTopic('seating')"><span class="ni">🪑</span> Seating Arrangement <span class="nb">50</span></div>
+  <div class="nav-item" onclick="startTopic('visual')"><span class="ni">🎯</span> Visual Reasoning <span class="nb">50</span></div>
+  <div class="nav-item" onclick="startTopic('critical')"><span class="ni">⚖️</span> Critical Reasoning <span class="nb">50</span></div>
+  
+  <div class="nav-label">Practice & Tests</div>
+  <div class="nav-item" onclick="showView('mock')"><span class="ni">⏱️</span> Mock Test Arena <span class="nb">NEW</span></div>
+  <div class="nav-item" onclick="showView('daily')"><span class="ni">🔥</span> Daily Challenge</div>
+  <div class="nav-item" onclick="showView('pyq')"><span class="ni">📅</span> Last 5 Yr PYQs</div>
+  <div class="nav-item" onclick="showView('pattern')"><span class="ni">🎯</span> Pattern Analyzer</div>
+  <div class="nav-label">Learn & Revise</div>
+  <div class="nav-item" onclick="showView('formula')"><span class="ni">📐</span> Formula Hub</div>
+  <div class="nav-item" onclick="showView('flash')"><span class="ni">⚡</span> 1-Min Revision</div>
+  <div class="nav-item" onclick="showView('bookmarks')"><span class="ni">🔖</span> Bookmarks</div>
+  <div class="nav-item" onclick="showView('notes')"><span class="ni">📓</span> Notes</div>
+  <div class="nav-label">AI & Insights</div>
+  <div class="nav-item" onclick="showView('analytics')"><span class="ni">📊</span> Smart Analytics</div>
+  <div class="nav-item" onclick="showView('weak')"><span class="ni">🩺</span> Weak Topic Analyzer</div>
+  <div class="nav-item" onclick="showView('roadmap')"><span class="ni">🗺️</span> AI Roadmap</div>
+  <div class="nav-label">Career</div>
+  <div class="nav-item" onclick="showView('interview')"><span class="ni">💼</span> Interview Prep</div>
+  <div class="nav-item" onclick="showView('placement')"><span class="ni">🎓</span> Placement Guide</div>
+  <div class="nav-label">Engage</div>
+  <div class="nav-item" onclick="showView('pomodoro')"><span class="ni">🍅</span> Pomodoro Timer</div>
+  <div class="nav-item" onclick="showView('leaderboard')"><span class="ni">🏆</span> Leaderboard</div>
+  <div class="nav-item" onclick="showView('achievements')"><span class="ni">🏅</span> Achievements</div>
+
+  <div class="overall-prog">
+    <div class="op-label"><span>Overall Progress</span><span id="prog-pct">0%</span></div>
+    <div class="op-bar"><div class="op-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div class="main">
+  <!-- HOME -->
+  <div id="home-view">
+    <div class="topbar"><h2>Dashboard</h2><span class="tsub">TCS NQT 2027 — Previous Year Questions with Short Tricks</span></div>
+    <div class="content">
+      <div class="sec-title">Numerical Ability</div>
+      <div class="topic-grid" id="grid-num"></div>
+      <div class="sec-title">Verbal Ability</div>
+      <div class="topic-grid" id="grid-ver"></div>
+      <div class="sec-title">Reasoning Ability</div>
+      <div class="topic-grid" id="grid-rea"></div>
+    </div>
+  </div>
+  <!-- QUIZ -->
+  
+<!-- ENHANCED HOME DASHBOARD WIDGETS -->
+<div class="view" id="view-mock">
+  <div class="topbar">
+    <button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('show')">☰</button>
+    <h2>⏱️ Mock Test Arena</h2><span class="tsub">Real timer · Negative marking · Auto-submit</span>
+  </div>
+  <div class="content" id="mock-content"></div>
+</div>
+<div class="view" id="view-daily">
+  <div class="topbar"><h2>🔥 Daily Challenge</h2><span class="tsub">5 fresh questions every day to keep your streak alive</span></div>
+  <div class="content" id="daily-content"></div>
+</div>
+<div class="view" id="view-pyq">
+  <div class="topbar"><h2>📅 Last 5 Years PYQs</h2><span class="tsub">Year-wise + topic-wise filterable bank with shortcuts</span></div>
+  <div class="content" id="pyq-content"></div>
+</div>
+<div class="view" id="view-pattern">
+  <div class="topbar"><h2>🎯 TCS Pattern Analyzer</h2><span class="tsub">Most-repeated patterns, year-wise distribution</span></div>
+  <div class="content" id="pattern-content"></div>
+</div>
+<div class="view" id="view-formula">
+  <div class="topbar"><h2>📐 Formula Hub</h2><span class="tsub">Every formula, every shortcut — searchable & bookmarkable</span></div>
+  <div class="content" id="formula-content"></div>
+</div>
+<div class="view" id="view-flash">
+  <div class="topbar"><h2>⚡ 1-Minute Revision</h2><span class="tsub">Flash through formulas Duolingo-style</span></div>
+  <div class="content" id="flash-content"></div>
+</div>
+<div class="view" id="view-bookmarks">
+  <div class="topbar"><h2>🔖 Bookmarks</h2><span class="tsub">Your saved questions & formulas</span></div>
+  <div class="content" id="bm-content"></div>
+</div>
+<div class="view" id="view-notes">
+  <div class="topbar"><h2>📓 Notes</h2><span class="tsub">Personal notes synced to this browser</span></div>
+  <div class="content" id="notes-content"></div>
+</div>
+<div class="view" id="view-analytics">
+  <div class="topbar"><h2>📊 Smart Analytics</h2><span class="tsub">Performance, mastery, streaks & study heatmap</span></div>
+  <div class="content" id="analytics-content"></div>
+</div>
+<div class="view" id="view-weak">
+  <div class="topbar"><h2>🩺 Weak Topic Analyzer</h2><span class="tsub">Where you're losing marks & how to fix it</span></div>
+  <div class="content" id="weak-content"></div>
+</div>
+<div class="view" id="view-roadmap">
+  <div class="topbar"><h2>🗺️ AI Personalized Roadmap</h2><span class="tsub">A 30-day study plan tailored to your performance</span></div>
+  <div class="content" id="roadmap-content"></div>
+</div>
+<div class="view" id="view-interview">
+  <div class="topbar"><h2>💼 Interview Preparation</h2><span class="tsub">HR + Technical + Coding rounds</span></div>
+  <div class="content" id="interview-content"></div>
+</div>
+<div class="view" id="view-placement">
+  <div class="topbar"><h2>🎓 Placement Guidance</h2><span class="tsub">Resume, communication, strategy</span></div>
+  <div class="content" id="placement-content"></div>
+</div>
+<div class="view" id="view-pomodoro">
+  <div class="topbar"><h2>🍅 Pomodoro Timer</h2><span class="tsub">25 min focus · 5 min break</span></div>
+  <div class="content" id="pomo-content"></div>
+</div>
+<div class="view" id="view-leaderboard">
+  <div class="topbar"><h2>🏆 Leaderboard</h2><span class="tsub">See where you rank among aspirants</span></div>
+  <div class="content" id="lb-content"></div>
+</div>
+<div class="view" id="view-achievements">
+  <div class="topbar"><h2>🏅 Achievements</h2><span class="tsub">XP, badges & milestones</span></div>
+  <div class="content" id="ach-content"></div>
+</div>
+
+<!-- AI Assistant FAB -->
+<button class="ai-fab" id="ai-fab" title="Ask AI Tutor">🤖</button>
+<div class="ai-panel" id="ai-panel">
+  <div class="ai-head">🤖 AI Study Tutor <button class="ai-close" onclick="toggleAI()">×</button></div>
+  <div class="ai-body" id="ai-body"></div>
+  <div class="ai-quick" id="ai-quick"></div>
+  <div class="ai-foot">
+    <input id="ai-input" placeholder="Ask a doubt, request a trick, or quiz me..." onkeydown="if(event.key==='Enter')aiSend()">
+    <button onclick="aiSend()">Send</button>
+  </div>
+</div>
+
+  <div class="quiz-view" id="quiz-view">
+    <div class="qhdr">
+      <button class="back-btn" onclick="showHome()">← Back</button>
+      <div class="qhdr-info"><h3 id="q-topic-title"></h3><p id="q-topic-sub"></p></div>
+      <div class="sc-wrap">
+        <div class="sc c">✓ <span id="sc-c">0</span> Correct</div>
+        <div class="sc w">✗ <span id="sc-w">0</span> Wrong</div>
+      </div>
+    </div>
+    <div class="quiz-body">
+      <div class="q-card" id="q-card">
+        <div class="q-meta">
+          <span class="q-num-tag" id="q-num-tag">Q 1</span>
+          <span class="pyq-tag">PYQ</span>
+          <span class="yr-tag" id="yr-tag">2023</span>
+        </div>
+        <div class="q-text" id="q-text"></div>
+        <div class="opts" id="opts"></div>
+        <div class="act-row">
+          <button class="abtn abtn-sol" onclick="toggleSol()">💡 Show Solution</button>
+          <button class="abtn abtn-prev" onclick="prevQ()">← Prev</button>
+          <button class="abtn abtn-next" onclick="nextQ()">Next →</button>
+        </div>
+        <div class="sol-panel" id="sol-panel"></div>
+      </div>
+      <div class="q-side">
+        <div class="side-card"><h4 class="sc-purple">Question Navigator</h4><div class="q-grid" id="q-grid"></div></div>
+        <div class="side-card" id="formula-card" style="display:none"></div>
+        <div class="side-card"><h4 class="sc-gold">⚡ Topic Tip</h4><p style="font-size:12px;line-height:1.7;color:var(--text)" id="quick-tip"></p></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+
+<!-- Supabase + auth bridge -->
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+  const SUPABASE_URL = "https://omfpjmdfzahqmptjkgkm.supabase.co";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9tZnBqbWRmemFocW1wdGprZ2ttIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3MTkyMDQsImV4cCI6MjA5NDI5NTIwNH0.defHywz9CbqGGjJF43Tg-4PZmTmiySN-QpZLAO5Bw1I";
+  window.supabaseClient = createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, storage: localStorage }
+  });
+  window.dispatchEvent(new Event("supabase-ready"));
+</script>
+
+
+<script src="auth.js"></script>
+</body>
+</html>
